@@ -1,7 +1,6 @@
 #include <iostream>
 #include <clocale>
 #include <string>
-#include <windows.h>
 using namespace std;
 
 struct man
@@ -19,7 +18,6 @@ struct man
 int main()
 {
     setlocale(LC_ALL, ".65001");
-    system("chcp 1251>nul");
     man s;
     cout << "Введите ФИО сотрудника: ";
     getline(cin, s.FIO);
