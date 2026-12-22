@@ -18,15 +18,14 @@ struct Node
     }
 };
 
-class SinglyList
+struct List
 {
-private:
     Node* head;
-
-public:
-    SinglyList()
+    Node* tail;
+    int size = 0;
+    List()
     {
-        head = nullptr;
+        head = nullptr; tail = nullptr;
     }
 
     // Добавление в начало
@@ -222,12 +221,6 @@ public:
 
         cout << "NULL\n";
     }
-
-    // Деструктор
-    ~SinglyList()
-    {
-        clear();
-    }
 };
 
 // 2. ДВУНАПРАВЛЕННЫЙ СПИСОК
@@ -246,14 +239,12 @@ struct DNode
     }
 };
 
-class DoublyList
+struct DList
 {
-private:
     DNode* head;
     DNode* tail;
-
-public:
-    DoublyList()
+    int size = 0;
+    DList()
     {
         head = nullptr;
         tail = nullptr;
@@ -475,20 +466,14 @@ public:
 
         cout << "NULL\n";
     }
-
-    // Деструктор
-    ~DoublyList()
-    {
-        clear();
-    }
 };
 
 int main()
 {
     setlocale(LC_ALL, ".65001");
 
-    SinglyList s;
-    DoublyList d;
+    List s;
+    DList d;
 
     cout << "1. СОЗДАНИЕ СПИСКОВ\n";
 
