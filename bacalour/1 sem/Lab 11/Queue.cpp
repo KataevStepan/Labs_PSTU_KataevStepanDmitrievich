@@ -224,10 +224,21 @@ void insertionSort(Queue& q, bool ascending)
 {
     Node* sorted = nullptr;
     Node* current = q.front;
+
+    int step = 1;
+
+    cout << "\nНачальное состояние очереди:\n";
+    print(q);
+
     while (current != nullptr)
     {
         Node* next = current->next;
-        if (sorted == nullptr || (ascending ? current->data < sorted->data : current->data > sorted->data))    
+
+        // Если отсортированная часть пуста
+        // или элемент должен стать первым
+        if (sorted == nullptr ||
+            (ascending ? current->data < sorted->data
+                       : current->data > sorted->data))
         {
             current->next = sorted;
             sorted = current;
@@ -235,23 +246,53 @@ void insertionSort(Queue& q, bool ascending)
         else
         {
             Node* temp = sorted;
-            while (temp->next != nullptr && (ascending ? temp->next->data <= current->data : temp->next->data >= current->data))   
+
+            // Поиск места для вставки
+            while (temp->next != nullptr &&
+                (ascending ? temp->next->data <= current->data
+                           : temp->next->data >= current->data))
             {
                 temp = temp->next;
             }
+
+            // Вставка элемента
             current->next = temp->next;
             temp->next = current;
         }
+
+        // Вывод текущего шага
+        cout << "\nШаг " << step
+             << ". Вставляем элемент: "
+             << current->data << endl;
+
+        cout << "Отсортированная часть: ";
+
+        Node* show = sorted;
+        while (show != nullptr)
+        {
+            cout << show->data << " ";
+            show = show->next;
+        }
+        cout << endl;
+
         current = next;
+        step++;
     }
+
+    // Восстановление указателей очереди
     q.front = sorted;
     q.rear = nullptr;
+
     Node* temp = q.front;
+
     while (temp != nullptr)
     {
         q.rear = temp;
         temp = temp->next;
     }
+
+    cout << "\nИтоговая отсортированная очередь: ";
+    print(q);
 }
 
 void clear(Queue& q)
@@ -295,10 +336,6 @@ int main()
     insertAfter(q, 30, 35);
     print(q);
 
-    cout << "\nУДАЛЕНИЕ ПО ИНДЕКСУ\n";
-    removeAt(q, 2);
-    print(q);
-
     cout << "\nДОБАВЛЕНИЕ K ЭЛЕМЕНТОВ\n";
     insertK(q, 2, 2);
     print(q);
@@ -307,9 +344,8 @@ int main()
     removeK(q, 2, 2);
     print(q);
 
-    cout << "\nСОРТИРОВКА ПО ВОЗРАСТАНИЮ\n";
-    insertionSort(q, true);
-    print(q);
+    cout << "\nСОРТИРОВКА ПО УБЫВАНИЮ\n";
+    insertionSort(q, false);
 
     cout << "\nУДАЛЕНИЕ ОЧЕРЕДИ\n";
     clear(q);

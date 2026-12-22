@@ -167,13 +167,19 @@ struct List
     void insertionSort(bool ascending)
     {
         Node* sorted = nullptr;
+        Node* current = head;
+        int step = 1;
 
-        while (head)
+        cout << "\nНачальное состояние списка:\n";
+        print();
+
+        while (current)
         {
-            Node* current = head;
-            head = head->next;
+            Node* next = current->next;
 
-            if (!sorted || (ascending ? current->data < sorted->data : current->data > sorted->data))
+            if (!sorted ||
+                (ascending ? current->data < sorted->data
+                        : current->data > sorted->data))
             {
                 current->next = sorted;
                 sorted = current;
@@ -182,7 +188,9 @@ struct List
             {
                 Node* temp = sorted;
 
-                while (temp->next && (ascending ? temp->next->data <= current->data : temp->next->data >= current->data)) 
+                while (temp->next &&
+                    (ascending ? temp->next->data <= current->data
+                            : temp->next->data >= current->data))
                 {
                     temp = temp->next;
                 }
@@ -190,9 +198,40 @@ struct List
                 current->next = temp->next;
                 temp->next = current;
             }
+
+            cout << "\nШаг " << step
+                << ". Вставляем элемент: "
+                << current->data << endl;
+
+            cout << "Состояние списка: ";
+
+            Node* show = sorted;
+            while (show)
+            {
+                cout << show->data << " -> ";
+                show = show->next;
+            }
+
+            cout << "NULL\n";
+
+            current = next;
+            step++;
         }
 
         head = sorted;
+
+        // Обновление хвоста списка
+        tail = nullptr;
+        Node* temp = head;
+
+        while (temp)
+        {
+            tail = temp;
+            temp = temp->next;
+        }
+
+        cout << "\nИтоговый отсортированный список:\n";
+        print();
     }
 
     // Полное удаление списка
@@ -413,30 +452,50 @@ struct DList
     }
 
     // Сортировка вставками
+    
     void insertionSort(bool ascending)
     {
         if (!head) return;
 
         DNode* current = head->next;
+        int step = 1;
+
+        cout << "\nНачальное состояние списка:\n";
+        print();
 
         while (current)
         {
             int value = current->data;
             DNode* temp = current->prev;
 
-            while (temp && (ascending ? temp->data > value : temp->data < value))
+            // Поиск правильного места для вставки
+            while (temp &&
+                (ascending ? temp->data > value
+                        : temp->data < value))
             {
                 temp->next->data = temp->data;
                 temp = temp->prev;
             }
 
+            // Вставка элемента
             if (temp)
                 temp->next->data = value;
             else
                 head->data = value;
 
+            cout << "\nШаг " << step
+                << ". Вставляем элемент: "
+                << value << endl;
+
+            cout << "Состояние списка: ";
+            print();
+
             current = current->next;
+            step++;
         }
+
+        cout << "\nИтоговый отсортированный список:\n";
+        print();
     }
 
     // Полное удаление списка
@@ -475,7 +534,7 @@ int main()
     List s;
     DList d;
 
-    cout << "1. СОЗДАНИЕ СПИСКОВ\n";
+    cout << "СОЗДАНИЕ СПИСКОВ\n";
 
     for (int i = 1; i <= 5; i++)
     {
@@ -489,7 +548,7 @@ int main()
     cout << "\nДвунаправленный список:\n";
     d.print();
 
-    cout << "\n2. ДОБАВЛЕНИЕ ЭЛЕМЕНТОВ\n";
+    cout << "\nДОБАВЛЕНИЕ ЭЛЕМЕНТОВ\n";
 
     s.pushFront(5);
     d.pushFront(5);
@@ -506,7 +565,7 @@ int main()
     cout << "\nДвунаправленный список:\n";
     d.print();
 
-    cout << "\n3. ДОБАВЛЕНИЕ ПЕРЕД И ПОСЛЕ\n";
+    cout << "\nДОБАВЛЕНИЕ ПЕРЕД И ПОСЛЕ\n";
 
     s.insertBefore(20, 17);
     d.insertBefore(20, 17);
@@ -520,7 +579,7 @@ int main()
     cout << "\nДвунаправленный список:\n";
     d.print();
 
-    cout << "\n4. ДОБАВЛЕНИЕ K ЭЛЕМЕНТОВ\n";
+    cout << "\nДОБАВЛЕНИЕ K ЭЛЕМЕНТОВ\n";
 
     vector<int> values = {100, 200, 300};
 
@@ -533,7 +592,7 @@ int main()
     cout << "\nДвунаправленный список:\n";
     d.print();
 
-    cout << "\n4. УДАЛЕНИЕ K ЭЛЕМЕНТОВ\n";
+    cout << "\nУДАЛЕНИЕ K ЭЛЕМЕНТОВ\n";
 
     s.deleteK(2, 3);
     d.deleteK(2, 3);
@@ -544,26 +603,7 @@ int main()
     cout << "\nДвунаправленный список:\n";
     d.print();
 
-    cout << "\n5. ВЫВОД СПИСКОВ\n";
-
-    cout << "\nОднонаправленный список:\n";
-    s.print();
-
-    cout << "\nДвунаправленный список:\n";
-    d.print();
-
-    cout << "\n6. СОРТИРОВКА ПО ВОЗРАСТАНИЮ\n";
-
-    s.insertionSort(true);
-    d.insertionSort(true);
-
-    cout << "\nОднонаправленный список:\n";
-    s.print();
-
-    cout << "\nДвунаправленный список:\n";
-    d.print();
-
-    cout << "\n6. СОРТИРОВКА ПО УБЫВАНИЮ\n";
+    cout << "\nСОРТИРОВКА ПО УБЫВАНИЮ\n";
 
     s.insertionSort(false);
     d.insertionSort(false);
@@ -574,7 +614,7 @@ int main()
     cout << "\nДвунаправленный список:\n";
     d.print();
 
-    cout << "\n7. ПОЛНОЕ УДАЛЕНИЕ СПИСКОВ\n";
+    cout << "\nПОЛНОЕ УДАЛЕНИЕ СПИСКОВ\n";
 
     s.clear();
     d.clear();

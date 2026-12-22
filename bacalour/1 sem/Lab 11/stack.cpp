@@ -226,29 +226,56 @@ void insertionSort(Stack& s, bool ascending)
 {
     Stack sorted;
     init(sorted);
+
+    int step = 1;
+
+    cout << "\nНачальное состояние стека:\n";
+    print(s);
+
     while (!isEmpty(s))
     {
         int value = peek(s);
         pop(s);
+
         Stack temp;
         init(temp);
-        while (!isEmpty(sorted) && (ascending ? peek(sorted) > value : peek(sorted) < value))
+
+        // Поиск места для вставки элемента
+        while (!isEmpty(sorted) &&
+            (ascending ? peek(sorted) > value : peek(sorted) < value))
         {
             push(temp, peek(sorted));
             pop(sorted);
         }
+
+        // Вставка элемента в отсортированную часть
         push(sorted, value);
+
+        // Восстановление временно перемещённых элементов
         while (!isEmpty(temp))
         {
             push(sorted, peek(temp));
             pop(temp);
         }
+
+        cout << "\nШаг " << step << ". Вставляем элемент: "
+             << value << endl;
+
+        cout << "Состояние стека: ";
+        print(sorted);
+
+        step++;
     }
+
+    // Возвращаем отсортированные элементы в исходный стек
     while (!isEmpty(sorted))
     {
         push(s, peek(sorted));
         pop(sorted);
     }
+
+    cout << "\nИтоговый отсортированный стек: ";
+    print(s);
 }
 
 void clear(Stack& s)
@@ -292,10 +319,6 @@ int main()
     insertAfter(s, 30, 35);
     print(s);
 
-    cout << "\nУДАЛЕНИЕ ПО ИНДЕКСУ\n";
-    removeAt(s, 2);
-    print(s);
-
     cout << "\nДОБАВЛЕНИЕ K ЭЛЕМЕНТОВ\n";
     insertK(s, 2, 2);
     print(s);
@@ -304,9 +327,8 @@ int main()
     removeK(s, 2, 2);
     print(s);
 
-    cout << "\nСОРТИРОВКА ПО ВОЗРАСТАНИЮ\n";
-    insertionSort(s, true);
-    print(s);
+    cout << "\nСОРТИРОВКА ПО УБЫВАНИЮ\n";
+    insertionSort(s, false);
 
     cout << "\nУДАЛЕНИЕ СТЕКА\n";
     clear(s);
